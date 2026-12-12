@@ -523,31 +523,15 @@ class ClavusApp(App):
 
     #dashboard {{ display: none; height: 100%; background: transparent; padding: 1 2; }}
 
-    #cues-area {{ display: grid; grid-size: 1 2; grid-rows: auto 1fr; height: 100%; }}
+    #cues-area {{ layout: grid; grid-size: 1 2; grid-rows: auto 1fr; height: 100%; }}
     #cues-wrapper {{ height: 100%; }}
-    #cues-list {{ height: 100%; min-height: 5; border: solid {C['border']}; background: transparent; animation: fadeSlideIn 0.25s ease-out; }}
-
-                        @keyframes fadeSlideIn {{
-        from {{ opacity: 0; transform: translateY(4px); }}
-        to {{ opacity: 1; transform: translateY(0); }}
-    }}
-
-    @keyframes sidebarReveal {{
-        from {{ opacity: 0; transform: translateX(-8px); }}
-        to {{ opacity: 1; transform: translateX(0); }}
-    }}
-
-    @keyframes toastSlide {{
-        from {{ opacity: 0; transform: translateX(20px); }}
-        to {{ opacity: 1; transform: translateX(0); }}
-    }}
-
-    .toast {{ animation: toastSlide 0.2s ease-out; }}
+    #cues-list {{ height: 100%; min-height: 5; border: solid {C['border']}; background: transparent; }}
+.toast {{ }}
 
     #cues-list ListView {{ height: 100%; border: none; background: transparent; }}
     #cues-list ListItem {{ background: transparent; padding: 0 2; min-height: 1; max-height: 10; }}
     #cues-list ListItem:hover {{ background: {C['surface2']}; }}
-    #clv > ListItem {{ animation: fadeSlideIn 0.15s ease-out; animation-fill-mode: both; }}
+    #clv > ListItem {{ }}
     #clv > ListItem.-highlight {{ background: {C['surface2']}; text-style: bold; border-left: solid {C['accent']}; padding-left: 1; }}
     #clv:focus > ListItem.-highlight {{ background: {C['surface3']}; text-style: bold; border-left: solid {C['accent']}; padding-left: 1; }}
     #hlv > ListItem.-highlight {{ background: {C['surface2']}; text-style: bold; border-left: solid {C['muted']}; padding-left: 1; }}
@@ -570,7 +554,6 @@ class ClavusApp(App):
         height: auto;
         padding: 1 2;
         layout: vertical;
-        reverse: true;
     }}
     .toast {{
         width: 44;
@@ -580,7 +563,6 @@ class ClavusApp(App):
         padding: 1 2;
         margin-bottom: 1;
         color: {C['fg']};
-        border-radius: 3;
     }}
     .toast-success {{ border-left: solid {C['green']}; }}
     .toast-error {{ border-left: solid {C['red']}; }}
@@ -4384,7 +4366,7 @@ class ClavusApp(App):
                 icon = {"snapshot": "◈", "cue_added": "●", "cue_resolved": "✔",
                         "sync": "⇄", "peer": "◎"}.get(event, "○")
                 ago = self._time_ago(ts)
-                safe = detail[:35].replace("[", "\[")
+                safe = detail[:35].replace("[", "\\[")
                 lv.append(ListItem(Label(
                     f"  [{C['muted']}]{icon}[/]  [{C['dim']}]{ago}[/]  {safe}"
                 )))
